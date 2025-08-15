@@ -1,0 +1,40 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.env
+
+# Django / SQLite DB
+*.sqlite3
+db.sqlite3
+
+# Media uploads (keep this ignored; move demo images into static if needed)
+media/
+
+# Logs
+*.log
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# PyInstaller / build
+build/
+dist/
+*.spec
+
+# Coverage / test
+.coverage
+htmlcov/
+pytest.cache/
+
+# Misc
+.eggs/
+*.egg-info/

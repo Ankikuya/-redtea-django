@@ -1,0 +1,218 @@
+/* base.css */
+:root{
+  --brand-700:#1D6601;
+  --brand-600:#1D6701; /* Navbar / 主 CTA */
+  --brand-500:#568D41; /* 次綠 */
+  --accent-500:#F99F46;/* 星星/促銷 */
+  --link-500:#146FF8;  /* 互動藍 */
+
+  --text-900:#212529;
+  --text-800:#333333;
+  --text-700:#495057;
+  --text-600:#68737D;
+
+  --bg-100:#FFFFFF;
+  --bg-90:#F5F5F5;
+  --bg-85:#F3F3F3;
+  --bg-80:#F0F0F0;
+  --border-300:#EEEEEE;
+  --border-200:#DDDDDD;
+  --border-100:#CCCCCC;
+
+  --container:1200px;
+  --radius:8px;
+  --shadow-1:0 2px 6px rgba(0,0,0,.06);
+  --shadow-2:0 6px 16px rgba(0,0,0,.08);
+  --transition:150ms ease;
+
+  --ff-sans:"Lato","Tahoma",sans-serif;
+  --ff-serif:Georgia,"Times New Roman",serif;
+  --fs-h1:56px; --fs-h2:32px; --fs-h3:22px; --fs-body:16px; --fs-small:14px;
+}
+
+/* Container */
+.container{ max-width:var(--container); margin:0 auto; padding:0 16px; }
+
+/* Typography */
+h1,h2,h3{ margin:0 0 12px; color:var(--text-800); }
+h1{ font:700 var(--fs-h1)/1.1 var(--ff-serif); }
+h2{ font:700 var(--fs-h2)/1.2 var(--ff-serif); }
+h3{ font:700 var(--fs-h3)/1.3 var(--ff-sans); }
+body{ font:400 var(--fs-body)/1.6 var(--ff-sans); color:var(--text-800); background:var(--bg-90); }
+
+/* Navbar */
+.navbar{ background:var(--brand-600); color:#fff; }
+.navbar a{ color:#fff; text-decoration:none; font-weight:600; }
+
+/* Buttons */
+.btn{ display:inline-block; padding:10px 16px; border-radius:var(--radius); border:1px solid transparent; transition:var(--transition); font-weight:600; }
+.btn-primary{ background:var(--brand-600); color:#fff; box-shadow:var(--shadow-1); }
+.btn-primary:hover{ background:var(--brand-700); transform:translateY(-1px); }
+.btn-secondary{ background:#fff; color:var(--brand-600); border-color:var(--brand-600); }
+.btn-secondary:hover{ background:var(--brand-600); color:#fff; }
+
+/* Product Card */
+.product-card{
+  background:#fff; border:1px solid var(--border-300);
+  border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-1);
+}
+/* 刪除舊的 .thumb 規則（避免與 .ar-* 衝突） */
+/* .product-card .thumb{ aspect-ratio:1/1; object-fit:cover; width:100%; } */
+.product-card .title{ font:600 16px/1.4 var(--ff-sans); color:var(--text-800); margin:8px 12px; }
+.product-card .price{ font:700 18px/1 var(--ff-sans); color:var(--text-800); margin:0 12px 12px; }
+.product-card .stars{ color:var(--accent-500); margin:0 12px 8px; }
+
+/* Badge */
+.badge{ display:inline-block; padding:2px 8px; background:var(--brand-700); color:#fff; border-radius:999px; font:700 12px/1 var(--ff-sans); }
+
+/* Divider */
+.divider{ height:1px; background:var(--border-300); margin:16px 0; }
+
+/* Accordion */
+.accordion summary{ cursor:pointer; font-weight:700; padding:12px 0; }
+.accordion .content{ padding:8px 0 16px; border-bottom:1px solid var(--border-300); }
+
+/* Hero 舊寫法移除 max-height，避免壓扁 */
+/* .hero-img { max-height:600px; } */
+
+/* Full Bleed Section */
+.full-bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* 比例容器 */
+.ar-21x9{ aspect-ratio:21/9; }
+.ar-16x9{ aspect-ratio:16/9; }
+.ar-4x3 { aspect-ratio:4/3; }
+.ar-3x2 { aspect-ratio:3/2; }
+.ar-1x1 { aspect-ratio:1/1; }
+
+/* 讓圖片填滿容器但不變形 */
+.fit-cover{ width:100%; height:100%; object-fit:cover; object-position:center; }
+
+/* 手機細節（只保留一份，避免語法錯誤） */
+@media (max-width:576px){
+  .hero .ar-21x9{ aspect-ratio:4/5; }   /* 手機 Hero 用直幅 */
+  .category-tile{ aspect-ratio:16/9; }  /* 手機分類卡稍長 */
+}
+
+.hero-section {
+  margin: 0;
+  padding: 0;
+}
+
+.hero-section .container {
+  max-width: 1400px; /* 圖片的最大寬度，可調整 */
+}
+
+.hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: var(--radius); /* 可加圓角 */
+}
+
+/* Header Search Bar */
+.search-bar-wrapper{ display:flex; align-items:center; justify-content:center; gap:12px; }
+.search-form{ flex:1; max-width:520px; margin:0; }
+.header-icon{ width:40px; height:40px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border-200); border-radius:var(--radius); background:#fff; color:var(--brand-600); text-decoration:none; font-size:20px; line-height:1; font-weight:600; box-shadow:var(--shadow-1); }
+.header-icon:hover{ background:var(--brand-600); color:#fff; }
+@media (max-width:768px){
+  .header-icon{ display:none; }
+  .search-form{ max-width:100%; }
+  .search-bar-wrapper{ justify-content:stretch; }
+}
+
+/* Search input details */
+.search-input-group .form-control{ height:40px; font-size:14px; }
+.search-input-group .btn{ height:40px; font-size:14px; font-weight:600; }
+.search-input-group .search-icon{ background:#fff; color:var(--text-600); border-right:0; }
+.search-input-group .form-control{ border-left:0; }
+.search-input-group .form-control:focus{ box-shadow:none; border-color:var(--brand-600); }
+.search-form input::placeholder{ color:#b3b9be; font-size:13px; }
+
+/* Category (TeaMind Today) Cards */
+.category-grid{ --cat-gap:12px; }
+.category-card{ border:0; box-shadow:none; background:transparent; text-align:center; }
+.category-card .category-tile{ border:1px solid var(--border-200); border-radius:var(--radius); overflow:hidden; background:#fff; box-shadow:var(--shadow-1); }
+.category-card .title{ margin:10px 0 0; font:600 15px/1.3 var(--ff-sans); color:#5a7d3a; position:relative; display:inline-block; padding-bottom:6px; }
+.category-card .title:after{ content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:36px; height:3px; background:#5a7d3a; border-radius:2px; }
+.category-card .price{ display:none; }
+@media (max-width:576px){
+  .category-card .title{ font-size:14px; }
+  .category-card .title:after{ width:28px; }
+}
+
+/* Footer */
+.site-footer{ font-size:14px; }
+.site-footer a{ color:#e1e7dd; text-decoration:none; }
+.site-footer a:hover{ color:#fff; }
+.footer-heading{ font:700 14px/1.2 var(--ff-sans); letter-spacing:.5px; text-transform:uppercase; margin:0 0 12px; color:#fff; }
+.footer-links li{ margin:4px 0; }
+.footer-sep{ border-color:rgba(255,255,255,.15); }
+.social-btn{ width:36px; height:36px; border:1px solid rgba(255,255,255,.35); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:14px; color:#fff; background:rgba(255,255,255,.08); transition:var(--transition); }
+.social-btn:hover{ background:#fff; color:#2f4424; }
+.pay-icon{ display:inline-flex; align-items:center; justify-content:center; padding:6px 10px; background:#fff; color:#2f4424; font:700 11px/1 var(--ff-sans); border-radius:4px; box-shadow:var(--shadow-1); }
+.payment-icons .pay-icon{ min-width:52px; }
+@media (max-width:576px){
+  .footer-heading{ margin-top:8px; }
+}
+
+/* Section Title with thin line */
+.section-title{ display:inline-flex; align-items:center; gap:12px; font-weight:700; }
+.section-title::after{ content:""; display:inline-block; width:120px; height:2px; background:var(--brand-600); border-radius:2px; }
+
+/* 搜尋列（位於 Banner 上方） #中文：對齊品牌風格 */
+.hero-search-bar {
+  max-width: 980px;           /* 與原站接近的寬度 */
+  margin: 10px auto 18px;     /* 與頂部留白 */
+}
+.hero-search-input {
+  height: 44px;
+  border-radius: 999px;
+  padding-left: 42px;         /* 留給左邊 icon */
+  border: 1px solid var(--border-200);
+  background-color: #fff;
+}
+.hero-search-input::placeholder {
+  color: #98a2ad;             /* 淺灰 */
+  font-size: 14px;
+}
+.hero-search-wrap {
+  position: relative;
+}
+.hero-search-wrap .bi-search {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #98a2ad;
+}
+.hero-search-btn {
+  height: 44px;
+  border-radius: 999px;
+  padding: 0 18px;
+  margin-left: 8px;
+  background: var(--brand-600);
+  color: #fff;
+  border: none;
+}
+.hero-search-btn:hover { background: var(--brand-700); }
+
+/* Best Selling Tea - rating & cart */
+.rating-stars{ color:var(--accent-500); font-size:12px; letter-spacing:1px; margin:0 12px 6px; }
+.price-txt{ color:var(--text-900); font-weight:700; margin:0 12px 8px; }
+.card-cta{ margin:0 12px 14px; }
+.btn-cart{ width:100%; border:1px solid var(--brand-600); color:var(--brand-600); background:#fff; border-radius:6px; padding:8px 10px; font-weight:700; transition:var(--transition); font-size:14px; }
+.btn-cart:hover{ background:var(--brand-600); color:#fff; }
+
+/* Featured logos */
+.logo-row img{ max-height:40px; width:auto; filter:grayscale(100%) brightness(.9); opacity:.75; transition:var(--transition); }
+.logo-row img:hover{ filter:none; opacity:1; }

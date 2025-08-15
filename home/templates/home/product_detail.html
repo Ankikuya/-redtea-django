@@ -1,0 +1,21 @@
+{% extends "home/base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }}｜立山而木商行{% endblock %}
+
+{% block hero %}{% endblock hero %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}" class="img-fluid rounded-2">
+    </div>
+    <div class="col-md-6">
+      <h1 class="h3">{{ product.name }}</h1>
+      <div class="text-muted mb-3">${{ product.price }}</div>
+      <a href="#" class="btn btn-primary">加入購物車</a>
+    </div>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,68 @@
+{% extends "home/base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }}｜立山而木商行{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- 左：主圖 + 縮圖列 -->
+      <div class="col-lg-6">
+        <div class="ratio ratio-4x3 mb-3">
+          <img src="{{ product.image_main }}" class="w-100 h-100" style="object-fit:cover" alt="{{ product.name }}">
+        </div>
+        <div class="d-flex gap-2">
+          {% for img in product.thumbs %}
+          <div class="ratio ratio-1x1" style="width:80px;">
+            <img src="{{ img }}" class="w-100 h-100" style="object-fit:cover" alt="thumb">
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- 右：資訊 -->
+      <div class="col-lg-6">
+        <h1 class="mb-2">{{ product.name }}</h1>
+        <div class="stars mb-2">★★★★★</div>
+        <div class="price mb-3">${{ product.price }}</div>
+        <p class="mb-4">{{ product.summary }}</p>
+        <div class="d-flex align-items-center gap-2">
+          <input type="number" class="form-control w-auto" value="1" min="1">
+          <button class="btn btn-primary">加入購物車</button>
+        </div>
+
+        <div class="accordion mt-4">
+          <details>
+            <summary>成分 / 沖泡建議</summary>
+            <div class="content">茶葉原料、建議水溫與浸泡時間…（示意）</div>
+          </details>
+          <details>
+            <summary>運送與退換貨</summary>
+            <div class="content">滿額免運、7 天鑑賞期…（示意）</div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <h3 class="mb-3">你可能也喜歡</h3>
+    <div class="row g-3">
+      {% for p in related %}
+      <div class="col-6 col-md-3">
+        <a href="{% url 'product_detail' p.id %}" class="text-decoration-none">
+          <div class="product-card h-100">
+            <div class="ratio ratio-1x1">
+              <img src="{{ p.image_url }}" class="w-100 h-100" style="object-fit:cover" alt="{{ p.name }}">
+            </div>
+            <div class="title">{{ p.name }}</div>
+            <div class="price">${{ p.price }}</div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

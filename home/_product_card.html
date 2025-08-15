@@ -1,0 +1,7 @@
+{# 重用：產品卡 #}  {#中文說明：被分類頁/首頁共用 #}
+<div class="product-card h-100">
+  <img class="thumb" src="{{ p.image_url }}" alt="{{ p.name }}">  {# 中文：產品圖 #}
+  <div class="title">{{ p.name }}</div>                           {# 中文：產品名稱 #}
+  <div class="stars">★★★★★</div>                                 {# 中文：評分（先假資料） #}
+  <div class="price">${{ p.price }}</div>                         {# 中文：價格 #}
+</div>

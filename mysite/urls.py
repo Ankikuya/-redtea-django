@@ -1,0 +1,16 @@
+from django.contrib import admin
+from django.conf import settings
+from django.conf.urls.static import static
+from django.urls import path
+from home import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.home, name='home'),
+    path('c/<slug:slug>/', views.category, name='category'),
+    path('product/<int:product_id>/', views.product_detail, name='product_detail'),
+]
+
+# 僅開發模式：讓 /media/ 底下的檔案能被 Django 送出
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
