@@ -1,0 +1,35 @@
+{% extends 'home/base.html' %}
+
+{% block content %}
+<h1>分類頁</h1>
+
+<!-- 篩選表單 -->
+<form method="get" action="">
+    <label for="price_min">最低價格：</label>
+    <input type="number" id="price_min" name="price_min" value="{{ request.GET.price_min }}">
+
+    <label for="price_max">最高價格：</label>
+    <input type="number" id="price_max" name="price_max" value="{{ request.GET.price_max }}">
+
+    <label for="sort">排序：</label>
+    <select id="sort" name="sort">
+        <option value="">選擇排序</option>
+        <option value="popular" {% if request.GET.sort == 'popular' %}selected{% endif %}>熱銷</option>
+        <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>最新</option>
+    </select>
+
+    <button type="submit">篩選</button>
+</form>
+
+<!-- 產品列表 -->
+<div>
+    {% for product in products %}
+        <div>
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            <p>{{ product.name }}</p>
+            <p>${{ product.price }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
